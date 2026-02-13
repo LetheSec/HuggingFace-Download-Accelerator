@@ -125,7 +125,7 @@ if args.model is not None:
         save_dir_option = "--local-dir %s" % save_path
 
     download_shell = (
-        "huggingface-cli download %s %s %s --local-dir-use-symlinks False --resume-download %s %s"
+        "hf download %s %s %s %s %s"
         % (token_option, include_option, exclude_option, args.model, save_dir_option)
     )
     os.system(download_shell)
@@ -145,7 +145,7 @@ elif args.dataset is not None:
         save_dir_option = "--local-dir %s" % save_path
 
     download_shell = (
-        "huggingface-cli download %s %s %s --local-dir-use-symlinks False --resume-download  --repo-type dataset %s %s"
+        "hf download %s %s %s --repo-type dataset %s %s"
         % (token_option, include_option, exclude_option, args.dataset, save_dir_option)
     )
     os.system(download_shell)
